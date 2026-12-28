@@ -1,0 +1,12 @@
+File: problem2/sample.log
+Total lines: 10  Unmatched: 1
+CRITICAL: 1
+ERROR: 3
+WARNING: 1
+INFO: 3
+DEBUG: 1
+Error rate: 40.0%
+Top error messages:
+  2x  Database connection failed after # retries
+  1x  Timeout while calling payment API #
+  1x  Out of memory, worker killed

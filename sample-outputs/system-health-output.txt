@@ -1,0 +1,11 @@
+Status: ALERT
+CPU usage: 26.9%
+Memory: 8.04/8.39 GB (95.88%)
+Disk: 0.08/8.05 GB (0.99%)
+Top processes:
+  PID 5551    python3              CPU 8.9%  MEM 0.1%
+  PID 706     hatch                CPU 7.1%  MEM 6.6%
+  PID 783     hatch-execd          CPU 0.6%  MEM 0.1%
+  PID 1       systemd              CPU 0.0%  MEM 0.0%
+  PID 17      systemd-journal      CPU 0.0%  MEM 0.0%
+ALERT: Memory 95.88% > 80%
