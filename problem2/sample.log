@@ -1,0 +1,10 @@
+2026-12-29 10:00:01 INFO Server started on port 4499
+2026-12-29 10:00:05 INFO Request received from 127.0.0.1
+2026-12-29 10:01:10 WARNING Disk usage above 80 percent
+2026-12-29 10:02:11 ERROR Database connection failed after 3 retries
+2026-12-29 10:02:15 ERROR Database connection failed after 5 retries
+2026-12-29 10:03:00 INFO Health check passed
+2026-12-29 10:04:20 ERROR Timeout while calling payment API 504
+2026-12-29 10:05:00 DEBUG Cache hit for key user_42
+2026-12-29 10:06:00 CRITICAL Out of memory, worker killed
+plain line without any level
