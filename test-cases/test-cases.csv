@@ -1,0 +1,23 @@
+Test ID,Module,Test Scenario,Preconditions,Steps,Expected Result,Actual Result,Status,Priority,Type
+TC-W01,Wisecow Docker,Image builds successfully,Docker installed,docker build -t wisecow .,"Image created, no errors",,,High,Functional
+TC-W02,Wisecow Docker,Container starts and serves page,Image built,docker run -p 4499:4499 wisecow; open localhost:4499,"Cow ASCII art with fortune text, HTTP 200",,,High,Functional
+TC-W03,Wisecow Docker,Each refresh gives a fortune,Container running,Refresh page 5 times,Response returned every time (text may vary),,,Medium,Functional
+TC-W04,Wisecow Docker,Container runs as non-root,Container running,docker exec wisecow id,uid=10001 wisecow,,,Medium,Security
+TC-W05,Wisecow Docker,Healthcheck passes,Container running 30s,docker inspect health status,Status healthy,,,Medium,Functional
+TC-W06,Wisecow K8s,Deployment creates 2 replicas,Cluster + image pushed,kubectl apply -k k8s/; kubectl get pods,"2/2 pods Running, READY 1/1",,,High,Functional
+TC-W07,Wisecow K8s,Service routes traffic,Pods running,kubectl port-forward svc/wisecow 8080:80; curl localhost:8080,HTTP 200 with cow output,,,High,Functional
+TC-W08,Wisecow K8s,Self-healing on pod delete,Pods running,kubectl delete pod <one>; kubectl get pods -w,"New pod auto-created, back to 2/2",,,High,Functional
+TC-W09,Wisecow K8s,Rolling update with new image,New image tag pushed,kubectl set image deployment/wisecow wisecow=<new>; rollout status,"Rollout completes, no downtime",,,Medium,Functional
+TC-W10,Wisecow TLS,HTTPS with valid certificate,Ingress+cert-manager+DNS ready,Open https://wisecow.example.com,"Valid Let's Encrypt cert, page loads, HTTP redirects to HTTPS",,,High,Security
+TC-W11,CI/CD,Push triggers build and push to GHCR,Repo on GitHub,Push commit to main; check Actions + Packages,"Workflow green, new image tag in GHCR",,,High,Functional
+TC-W12,CI/CD,Deploy job rolls out new tag,"DEPLOY_ENABLED=true, KUBE_CONFIG set",Push to main; kubectl rollout status,Deployment updated to new SHA tag,,,Medium,Functional
+TC-H01,Health Monitor,Shows CPU/memory/disk,Python 3,python3 system_health_monitor.py,Status + CPU% + memory + disk printed,Verified locally,Pass,High,Functional
+TC-H02,Health Monitor,Top 5 processes listed,Python 3,"Run script, check Top processes","5 rows with PID, name, CPU%, MEM%",Verified locally,Pass,Medium,Functional
+TC-H03,Health Monitor,Alert when threshold crossed,Low threshold,python3 system_health_monitor.py --memory-threshold 1,ALERT line + exit code 1,,,High,Negative
+TC-H04,Health Monitor,JSON output valid,Python 3,python3 system_health_monitor.py --json,Valid JSON with status/alerts keys,,,Medium,Functional
+TC-L01,Log Analyzer,Counts each level correctly,sample.log present,python3 log_file_analyzer.py sample.log,CRITICAL 1 ERROR 3 WARNING 1 INFO 3 DEBUG 1,Verified locally,Pass,High,Functional
+TC-L02,Log Analyzer,Error rate calculated,sample.log,Run analyzer,Error rate 40.0%,Verified locally,Pass,Medium,Functional
+TC-L03,Log Analyzer,Top error messages grouped,sample.log,Run analyzer,DB connection error grouped 2x (numbers normalised),Verified locally,Pass,Medium,Functional
+TC-L04,Log Analyzer,Missing file handled,No such file,python3 log_file_analyzer.py missing.log,"Clean error message, exit code 2, no traceback",Verified locally,Pass,High,Negative
+TC-L05,Log Analyzer,Empty log file,Empty file,Run analyzer on empty.log,"Total 0, error rate 0%, no crash",,,Medium,Edge
+TC-L06,Log Analyzer,Unmatched lines counted,sample.log,Run analyzer,Unmatched: 1,Verified locally,Pass,Low,Functional
